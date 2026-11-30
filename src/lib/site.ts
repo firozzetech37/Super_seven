@@ -29,6 +29,8 @@ export const site = {
   email: "coo@sscfi.org",
   /** The general address on the Contact page and in the footer (the rest of the site still uses `email`). */
   contactEmail: "contact@sscfi.org",
+  /** The admin address, shown in the Email box on the About page. */
+  adminEmail: "admin.sscfi@gmail.com",
   foundedYear: 2003,
   foundedBy: "Mr. M. N. Abbasi",
   registration: "Registered society no. 521/2003-04, Societies Registration Act 1860",

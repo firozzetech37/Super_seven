@@ -1,4 +1,4 @@
-import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Mail, MapPin } from "lucide-react";
 import { GroundWatermark } from "@/components/layout/ground-watermark";
 import { SocialLinks } from "@/components/layout/social-links";
 import { site } from "@/lib/site";
@@ -46,15 +46,6 @@ export function ContactInfo() {
                 </a>
                 <CopyEmail email={site.contactEmail} />
               </div>
-            </div>
-          </li>
-          <li className={row}>
-            <span className={tile}>
-              <Phone className="size-5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="font-bold">Phone</p>
-              <p className="mt-0.5 text-white/60">Phone to be added</p>
             </div>
           </li>
           <li className={row}>

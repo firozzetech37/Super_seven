@@ -24,7 +24,8 @@ export const holding = {
 export const site = {
   name: "Super Seven Cricket Federation of India",
   shortName: "SSCFI",
-  url: "https://sscfi.org",
+  /** Main address: Vercel serves www.sscfi.org and redirects sscfi.org to it. */
+  url: "https://www.sscfi.org",
   email: "coo@sscfi.org",
   /** The general address on the Contact page and in the footer (the rest of the site still uses `email`). */
   contactEmail: "contact@sscfi.org",

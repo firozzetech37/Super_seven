@@ -91,9 +91,10 @@ function MenuBar({ pathname }: { pathname: string }) {
             stuck ? "mr-5 max-w-[12rem] opacity-100" : "pointer-events-none max-w-0 opacity-0",
           )}
         >
-          {/* At this size the ring of stars makes the emblem tiny, so zoom in on the blue emblem (about 2/3 of the image). */}
-          <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-2 ring-gold">
-            <Image src="/brand/logo.png" alt="" width={64} height={64} className="size-full scale-[1.42] object-cover" />
+          {/* At this size the ring of stars makes the emblem tiny, so use the emblem-only copy (whole blue ring, thin white border).
+              The gold edge is a border, not a ring: the link's overflow-hidden (for the slide-in) clipped a ring's outside edge. */}
+          <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-gold bg-white">
+            <Image src="/brand/logo-emblem.png" alt="" width={64} height={64} className="size-full object-cover" />
           </span>
           {/* Logo only below xl: with the word too, "Fixtures & Results" ran out of room at 1024px. */}
           <span className="hidden whitespace-nowrap text-sm font-bold tracking-[0.2em] xl:inline">{site.shortName}</span>

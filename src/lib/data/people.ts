@@ -20,7 +20,6 @@ export const leadership: Person[] = [
     role: "President",
     group: "leadership",
     email: "president@sscfi.org",
-    emailSuggested: true,
     linkedin: "https://www.linkedin.com/in/firozze-kamaal-abbasi",
   },
   {
@@ -29,7 +28,6 @@ export const leadership: Person[] = [
     role: "Secretary",
     group: "leadership",
     email: "secretary@sscfi.org",
-    emailSuggested: true,
   },
   {
     id: "coo",

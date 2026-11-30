@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import { ArrowRight, ArrowUp, LockKeyhole, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowUp, LockKeyhole, Mail, MapPin } from "lucide-react";
 import { footerColumns, legalLinks, site } from "@/lib/site";
 import { GroundWatermark } from "./ground-watermark";
 import { SocialLinks } from "./social-links";
@@ -88,10 +88,6 @@ export function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin className="mt-1 size-4 shrink-0 text-gold" aria-hidden="true" />
                 <span className="leading-snug">{site.address}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Phone className="mt-1 size-4 shrink-0 text-gold" aria-hidden="true" />
-                <span className="text-white/60">Phone to be added</span>
               </li>
             </ul>
           </div>

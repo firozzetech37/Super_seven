@@ -3,6 +3,7 @@ import { Caladea, Carlito, Noto_Sans_Bengali } from "next/font/google";
 import { Suspense } from "react";
 import { NavProgress } from "@/components/layout/nav-progress";
 import { Splash } from "@/components/layout/splash";
+import { site } from "@/lib/site";
 import "./globals.css";
 
 const carlito = Carlito({
@@ -28,7 +29,7 @@ const bengali = Noto_Sans_Bengali({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sscfi.org"),
+  metadataBase: new URL(site.url),
   title: {
     default: "Super Seven Cricket Federation of India",
     template: "%s | SSCFI",

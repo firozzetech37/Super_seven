@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Camera, ChevronDown, MousePointerClick, Newspaper } from "lucide-react";
+import { Camera, ChevronDown, Newspaper } from "lucide-react";
 import { homeHeroId } from "@/components/layout/use-past-hero";
 import { contentAreas, doors } from "@/lib/site";
 import { Ball } from "./ball";
@@ -50,10 +50,6 @@ export function CricketGround() {
               {contentAreas.gallery.label}
             </Link>
           </div>
-          <p className="flex w-full items-start gap-2 text-sm italic text-white/75">
-            <MousePointerClick className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-            Click the centre logo anytime to return Home
-          </p>
         </div>
 
         <div className="@container relative mx-auto w-full max-w-[min(1300px,calc((100svh-10.5rem)*1.8636))] lg:max-w-[min(1300px,calc((100svh-14.25rem)*1.8636))] self-center">

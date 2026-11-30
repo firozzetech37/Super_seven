@@ -23,7 +23,7 @@ const facts = [
   { icon: UserRound, label: "Initiated by", value: site.foundedBy },
   { icon: ScrollText, label: "Registration", value: site.registration },
   { icon: Building2, label: "Registered office", value: site.address },
-  { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
+  { icon: Mail, label: "Email", value: site.adminEmail, href: `mailto:${site.adminEmail}` },
 ];
 
 /** The format in four numbers, taken from the story text below. */

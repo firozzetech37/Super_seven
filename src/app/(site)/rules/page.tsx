@@ -38,8 +38,15 @@ export default function RulesPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal stagger as="dl" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {quickFacts.map((f) => (
-              <div key={f.label} className="rounded-2xl bg-[linear-gradient(150deg,#1c4fa0,#0f2e63)] p-5 text-white ring-1 ring-white/10">
-                <dd className="font-heading text-4xl font-bold text-gold">{/^\d+$/.test(f.value) ? <CountUp value={Number(f.value)} /> : f.value}</dd>
+              <div key={f.label} className="@container rounded-2xl bg-[linear-gradient(150deg,#1c4fa0,#0f2e63)] p-5 text-white ring-1 ring-white/10">
+                {/* With a unit ("70 minutes") the text shrinks on narrow tiles so it stays on one line; the note wraps below if needed. */}
+                <dd className={cn("font-heading font-bold text-gold", f.unit ? "flex flex-wrap items-baseline gap-x-1.5 text-[min(2.25rem,16cqw)] leading-[2.5rem]" : "text-4xl")}>
+                  <span className="whitespace-nowrap">
+                    {/^\d+$/.test(f.value) ? <CountUp value={Number(f.value)} /> : f.value}
+                    {f.unit ? ` ${f.unit}` : null}
+                  </span>
+                  {f.note ? <span className="font-sans text-sm font-bold lowercase leading-5 text-gold/80">({f.note})</span> : null}
+                </dd>
                 <dt className="mt-1 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">{f.label}</dt>
               </div>
             ))}

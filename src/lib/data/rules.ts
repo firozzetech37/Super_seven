@@ -1,11 +1,12 @@
 /** Super Seven rules, transcribed from "Highlights: Rules of Super Seven Cricket" (SSCFI PDF). */
 export const rulesPdf = "/documents/2014/HIGHLIGHTS-RULES-SUPER-SEVEN-CRICKET.pdf";
 
-export const quickFacts = [
+/** `unit` follows the number at the same size; `note` is a small lowercase aside, e.g. "(approx)". */
+export const quickFacts: { value: string; unit?: string; note?: string; label: string }[] = [
   { value: "7", label: "Players a side" },
   { value: "7", label: "Overs an innings" },
   { value: "6", label: "Balls an over" },
-  { value: "2 h", label: "Match time" },
+  { value: "70", unit: "minutes", note: "approx", label: "Match time" },
 ];
 
 export type RuleSection = { n: number; id: string; title: string; points: string[] };

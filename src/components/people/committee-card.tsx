@@ -14,11 +14,13 @@ const maxSlots = 6;
  */
 export function CommitteeCard({ committee }: { committee: Committee }) {
   const Icon = icons[committee.id] ?? UsersRound;
-  const seats = committee.members.length + committee.placeholders;
-  const shownEmpty = Math.max(0, Math.min(committee.placeholders, maxSlots - committee.members.length));
-  const more = seats - committee.members.length - shownEmpty;
   const confirmed = committee.members.length;
-  const onHold = holding.aboutPeople;
+  const seats = confirmed + committee.placeholders;
+  // Six circles at most: a long list keeps the last one for "+N".
+  const shownMembers = committee.members.slice(0, confirmed > maxSlots ? maxSlots - 1 : confirmed);
+  const shownEmpty = Math.max(0, Math.min(committee.placeholders, maxSlots - shownMembers.length));
+  const more = seats - shownMembers.length - shownEmpty;
+  const onHold = holding.aboutPeople.includes(committee.id);
 
   return (
     <Link
@@ -52,7 +54,7 @@ export function CommitteeCard({ committee }: { committee: Committee }) {
             from="scale"
             className="mt-6 flex items-center -space-x-3 group-hover:-space-x-1 [&>li]:transition-[margin] [&>li]:duration-500 [&>li]:ease-out"
           >
-            {committee.members.map((m, i) => (
+            {shownMembers.map((m, i) => (
               <li key={`${m.name}-${i}`} title={`${m.name}, ${m.role}`} className="relative" style={{ zIndex: 20 - i }}>
                 <span className="grid size-12 place-items-center overflow-hidden rounded-full bg-[linear-gradient(150deg,#1c4fa0,#0f2e63)] text-sm font-bold text-gold shadow-[0_6px_14px_rgba(15,46,99,0.25)] ring-[3px] ring-white">
                   {m.photo ? <Image src={m.photo} alt="" width={48} height={48} className="size-full object-cover object-top" /> : m.initials}
@@ -60,7 +62,7 @@ export function CommitteeCard({ committee }: { committee: Committee }) {
               </li>
             ))}
             {Array.from({ length: shownEmpty }).map((_, i) => (
-              <li key={i} aria-hidden="true" className="relative" style={{ zIndex: 20 - confirmed - i }}>
+              <li key={i} aria-hidden="true" className="relative" style={{ zIndex: 20 - shownMembers.length - i }}>
                 <span className="grid size-12 place-items-center rounded-full bg-avatar ring-[3px] ring-white">
                   <UserRound className="size-5 text-royal/35" />
                 </span>
@@ -73,7 +75,7 @@ export function CommitteeCard({ committee }: { committee: Committee }) {
             ) : null}
           </Reveal>
 
-          <p className="mt-3 text-sm text-slate-600">
+          <p className="mt-3 line-clamp-3 text-sm text-slate-600">
             {confirmed ? committee.members.map((m) => `${m.name}, ${m.role}`).join(" · ") : "Members to be announced by SSCFI."}
           </p>
         </>

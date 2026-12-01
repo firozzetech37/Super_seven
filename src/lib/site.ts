@@ -15,8 +15,11 @@ export type SocialId = "facebook" | "instagram" | "linkedin" | "youtube";
  * set a flag to false to show them on the site again.
  */
 export const holding = {
-  /** Advisory Committee, Office Bearers, Committee Members and Core Members pages, and the committee boxes on the home page. */
-  aboutPeople: true,
+  /**
+   * About people lists that still show "We will update this section soon." (their page and their box on the home page).
+   * Remove an id to show that list: "office_bearer", "advisory", "core" ("committee", the Executive Committee, is live).
+   */
+  aboutPeople: ["office_bearer", "advisory", "core"] as string[],
   /** State unit cards and counts on the Associations page (/teams). */
   stateUnits: true,
 };
@@ -127,9 +130,9 @@ export const contentAreas = {
 
 export const aboutLinks = [
   { label: "Our story", href: "/about" },
-  { label: "Advisory Committee", href: "/about/advisory-committee" },
+  { label: "Executive Committee", href: "/about/committee" },
   { label: "Office Bearers", href: "/about/office-bearers" },
-  { label: "Committee Members", href: "/about/committee" },
+  { label: "Advisory Committee", href: "/about/advisory-committee" },
   { label: "Core Members", href: "/about/core-members" },
 ];
 
@@ -138,7 +141,7 @@ export const footerColumns = [
     title: "About",
     links: [
       { label: "Our story", href: "/about" },
-      { label: "Advisory Committee", href: "/about/advisory-committee" },
+      { label: "Executive Committee", href: "/about/committee" },
       { label: "Office Bearers", href: "/about/office-bearers" },
     ],
   },
@@ -226,9 +229,9 @@ export const navigation: NavItem[] = [
     href: "/about",
     children: [
       { label: "Our story", href: "/about", description: "Seven players, seven overs, since 2003" },
-      { label: "Advisory Committee", href: "/about/advisory-committee" },
+      { label: "Executive Committee", href: "/about/committee" },
       { label: "Office Bearers", href: "/about/office-bearers" },
-      { label: "Committee Members", href: "/about/committee" },
+      { label: "Advisory Committee", href: "/about/advisory-committee" },
       { label: "Core Members", href: "/about/core-members" },
       { label: "Careers", href: "/careers", description: "Umpires, scorers, coaches, coordinators" },
       { label: "Governance & documents", href: "/governance/documents" },

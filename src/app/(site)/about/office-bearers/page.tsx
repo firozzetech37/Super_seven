@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default async function OfficeBearersPage() {
-  if (holding.aboutPeople) return <PeopleHoldingPage title="Office Bearers" description={description} current="/about/office-bearers" />;
+  if (holding.aboutPeople.includes("office_bearer")) return <PeopleHoldingPage title="Office Bearers" description={description} current="/about/office-bearers" />;
 
   const people = await getOfficeBearers();
   // Officers with published contact details lead; the committee chairs and match officials follow.

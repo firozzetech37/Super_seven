@@ -175,16 +175,18 @@ const personSchema = z
   .refine((p) => p.section === "leadership" || p.name, { message: "Write their name", path: ["name"] });
 
 function personRow(p: z.infer<typeof personSchema>, formData: FormData) {
-  // Committee forms don't show the contact fields; leave any stored contacts alone in that case.
-  const contacts = formData.has("emails")
-    ? {
-        emails: splitList(p.emails).map((e) => e.toLowerCase()),
-        phones: splitList(p.phones),
-        linkedin: p.linkedin ?? null,
-        address: p.address ?? null,
-        email_suggested: formData.get("email_suggested") === "on",
-      }
-    : {};
+  // Committee forms show only the email; leave stored phones, LinkedIn, address and the "Suggested" tag alone in that case.
+  const contacts = {
+    ...(formData.has("emails") ? { emails: splitList(p.emails).map((e) => e.toLowerCase()) } : {}),
+    ...(formData.has("phones")
+      ? {
+          phones: splitList(p.phones),
+          linkedin: p.linkedin ?? null,
+          address: p.address ?? null,
+          email_suggested: formData.get("email_suggested") === "on",
+        }
+      : {}),
+  };
   return {
     section: p.section,
     name: p.name ?? null,

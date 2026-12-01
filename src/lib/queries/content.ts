@@ -159,7 +159,14 @@ export async function getCommittees(): Promise<Committee[]> {
   return staticCommittees.map((c) => {
     const members = rows
       .filter((r) => r.section === c.id && r.name)
-      .map((r) => ({ initials: initialsOf(r.name!), name: r.name!, role: r.role, state: r.state ?? undefined, photo: r.photo_src ?? undefined }));
+      .map((r) => ({
+        initials: initialsOf(r.name!),
+        name: r.name!,
+        role: r.role,
+        state: r.state ?? undefined,
+        photo: r.photo_src ?? undefined,
+        email: r.emails[0],
+      }));
     const seats = c.members.length + c.placeholders;
     return { ...c, members, placeholders: Math.max(0, seats - members.length) };
   });

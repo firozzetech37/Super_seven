@@ -43,3 +43,6 @@ next-env.d.ts
 # keep the env template, drop local AI tooling
 !.env.example
 .claude/
+
+# spreadsheets with contact details (e.g. member lists): keep them out of git
+*.xlsx

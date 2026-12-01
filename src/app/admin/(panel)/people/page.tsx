@@ -40,7 +40,7 @@ const publicPage: Record<PeopleSection, string> = {
   core: "/about/core-members",
 };
 
-/** Contact fields matter for leadership and office bearers; committee cards show name, role, state and photo. */
+/** Leadership and office bearers get every contact field; committee cards show name, role, state, photo and email. */
 const hasContacts = (s: PeopleSection) => s === "leadership" || s === "office_bearer";
 
 function PersonFields({ section, p }: { section: PeopleSection; p?: Row }) {
@@ -58,9 +58,9 @@ function PersonFields({ section, p }: { section: PeopleSection; p?: Row }) {
       />
       <Input name="role" label="Role" required defaultValue={p?.role ?? ""} placeholder={section === "leadership" ? "Secretary" : "Treasurer"} />
       <Input name="state" label="State" optional defaultValue={p?.state ?? ""} placeholder="West Bengal" />
+      <Input name="emails" label="Email" optional defaultValue={p?.emails.join(", ") ?? ""} placeholder="name@sscfi.org" hint="Several? Separate with commas" />
       {contacts ? (
         <>
-          <Input name="emails" label="Email" optional defaultValue={p?.emails.join(", ") ?? ""} placeholder="name@sscfi.org" hint="Several? Separate with commas" />
           <Input name="phones" label="Phone" optional defaultValue={p?.phones.join(", ") ?? ""} placeholder="+91 98100 00000" hint="Several? Separate with commas" />
           <Input name="linkedin" label="LinkedIn" optional defaultValue={p?.linkedin ?? ""} placeholder="https://www.linkedin.com/in/…" />
           <Textarea name="address" label="Address" optional rows={2} defaultValue={p?.address ?? ""} className="@md:col-span-2 @3xl:col-span-3" />

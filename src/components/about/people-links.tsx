@@ -3,9 +3,9 @@ import { ArrowRight, BadgeCheck, FileText, Scale, UserCheck, Users, UsersRound }
 import { Reveal } from "@/components/motion/reveal";
 
 const links = [
-  { title: "Advisory Committee", text: "Senior advisers to the federation.", href: "/about/advisory-committee", icon: Users, kind: "People" },
+  { title: "Executive Committee", text: "Name, role and contact of every executive committee member.", href: "/about/committee", icon: UsersRound, kind: "People" },
   { title: "Office Bearers", text: "President, Senior Vice President, Secretary General and the committee chairs.", href: "/about/office-bearers", icon: BadgeCheck, kind: "People" },
-  { title: "Committee Members", text: "Photo, name, role and state of every committee member.", href: "/about/committee", icon: UsersRound, kind: "People" },
+  { title: "Advisory Committee", text: "Senior advisers to the federation.", href: "/about/advisory-committee", icon: Users, kind: "People" },
   { title: "Core Members", text: "The core group that runs tournaments and districts.", href: "/about/core-members", icon: UserCheck, kind: "People" },
   { title: "Constitution", text: "How the federation is governed.", href: "/governance/constitution", icon: Scale, kind: "Governance" },
   { title: "Documents", text: "Rule books, forms, fixtures and results.", href: "/governance/documents", icon: FileText, kind: "Governance" },

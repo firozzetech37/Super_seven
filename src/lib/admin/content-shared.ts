@@ -6,8 +6,8 @@ export const OFFICIAL_ROWS = 4;
 export const peopleSections = [
   { value: "leadership", label: "Leadership", where: "About, Contact and the home page" },
   { value: "office_bearer", label: "Office bearers", where: "About → Office Bearers" },
+  { value: "committee", label: "Executive Committee", where: "About → Executive Committee" },
   { value: "advisory", label: "Advisory Committee", where: "About → Advisory Committee" },
-  { value: "committee", label: "Committee Members", where: "About → Committee" },
   { value: "core", label: "Core Members", where: "About → Core Members" },
 ] as const;
 

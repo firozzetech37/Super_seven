@@ -12,7 +12,7 @@ const cards = [
   },
   {
     title: "Committee & Core Members",
-    body: "The advisory, committee and core members behind the federation.",
+    body: "The executive committee, advisory committee and core members behind the federation.",
     href: "/about/committee",
     icon: Users,
   },

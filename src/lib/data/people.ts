@@ -39,7 +39,7 @@ export const leadership: Person[] = [
   },
 ];
 
-export type CommitteeMember = { initials: string; name: string; role: string; state?: string; photo?: string };
+export type CommitteeMember = { initials: string; name: string; role: string; state?: string; photo?: string; email?: string };
 
 export type Committee = {
   id: string;
@@ -53,20 +53,20 @@ export type Committee = {
 
 export const committees: Committee[] = [
   {
+    id: "committee",
+    title: "Executive Committee",
+    description: "The members who run the federation's work, state by state.",
+    href: "/about/committee",
+    members: [{ initials: "FA", name: "Firozze K. Abbasi", role: "President" }],
+    placeholders: 7,
+  },
+  {
     id: "advisory",
     title: "Advisory Committee",
     description: "Senior advisers who guide the federation.",
     href: "/about/advisory-committee",
     members: [],
     placeholders: 8,
-  },
-  {
-    id: "committee",
-    title: "Committee Members",
-    description: "The members who run the federation's work, state by state.",
-    href: "/about/committee",
-    members: [{ initials: "FA", name: "Firozze K. Abbasi", role: "President" }],
-    placeholders: 7,
   },
   {
     id: "core",

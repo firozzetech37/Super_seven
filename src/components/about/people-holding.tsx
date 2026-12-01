@@ -6,7 +6,8 @@ import { PageHeader } from "@/components/layout/page-header";
 import type { CommitteeMember } from "@/lib/data/people";
 
 /** Banner badge on the people pages: up to three member avatars (empty seats until confirmed) and the count. */
-export function MembersBadge({ members = [] }: { members?: CommitteeMember[] }) {
+/** `complete`: every seat is filled, so the badge stops saying the list is still requested. */
+export function MembersBadge({ members = [], complete = false }: { members?: CommitteeMember[]; complete?: boolean }) {
   return (
     <div className="flex items-center gap-4 rounded-3xl bg-white/10 p-4 pr-6 ring-1 ring-white/15 backdrop-blur">
       <span aria-hidden="true" className="flex -space-x-3">
@@ -22,8 +23,10 @@ export function MembersBadge({ members = [] }: { members?: CommitteeMember[] }) 
         ))}
       </span>
       <span>
-        <span className="block font-heading text-2xl font-bold leading-none">{members.length ? `${members.length} confirmed` : "List coming"}</span>
-        <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.18em] text-gold">Full list requested</span>
+        <span className="block font-heading text-2xl font-bold leading-none">
+          {complete ? `${members.length} members` : members.length ? `${members.length} confirmed` : "List coming"}
+        </span>
+        <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.18em] text-gold">{complete ? "Confirmed by SSCFI" : "Full list requested"}</span>
       </span>
     </div>
   );

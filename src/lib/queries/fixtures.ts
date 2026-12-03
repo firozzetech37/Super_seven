@@ -288,3 +288,18 @@ export async function getTournament(slug: string): Promise<{ tournament: Tournam
     })),
   };
 }
+
+/**
+ * The next tournament that hasn't finished yet (soonest start first), for the home-page banner, the
+ * Fixtures page and the ticker. Null when nothing is coming up. Dates are compared in India time.
+ */
+export async function getNextTournament(): Promise<TournamentSummary | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("fixtures");
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+  const upcoming = (await getTournaments())
+    .filter((t) => t.startDate && (t.endDate ?? t.startDate) >= today)
+    .sort((a, b) => a.startDate!.localeCompare(b.startDate!));
+  return upcoming[0] ?? null;
+}

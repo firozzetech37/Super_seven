@@ -3,12 +3,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, Clock3, ListOrdered, MapPin, Trophy } from "lucide-react";
+import { championshipWindow } from "@/components/fixtures/championship-banner";
+import { ChampionshipGuide } from "@/components/fixtures/championship-guide";
+import { Countdown } from "@/components/fixtures/countdown";
 import { ResultCard } from "@/components/fixtures/result-card";
 import { StandingsTable } from "@/components/fixtures/standings-table";
-import { tournamentDates } from "@/components/fixtures/tournament-card";
+import { dateRange, tournamentDates } from "@/components/fixtures/tournament-card";
 import { PageHeader } from "@/components/layout/page-header";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { Reveal } from "@/components/motion/reveal";
+import { championshipFor } from "@/lib/data/championships";
 import { tournament2014, type Stage } from "@/lib/data/fixtures";
 import { getLeagueStandings, getTournament, getTournaments, type TournamentFixture } from "@/lib/queries/fixtures";
 import { cn } from "@/lib/utils";
@@ -108,9 +112,13 @@ async function Body({ params }: { params: PageProps<"/fixtures/[slug]">["params"
   const { tournament: t, fixtures } = data;
   const standings = (await getLeagueStandings()).filter((g) => g.tournament === (t.shortName ?? t.name));
   const stages = stageOrder.map((stage) => ({ stage, matches: fixtures.filter((f) => f.stage === stage) })).filter((s) => s.matches.length);
+  const details = championshipFor(t.slug);
+  const when = championshipWindow(t, details);
+  // Championships with details get a countdown in the banner (it turns into "Live now" and "complete" by itself).
+  const showCountdown = Boolean(details && t.startDate);
 
   const facts = [
-    { icon: CalendarDays, label: "Dates", value: tournamentDates(t) },
+    { icon: CalendarDays, label: "Dates", value: dateRange(t) },
     { icon: MapPin, label: "Venue", value: t.venue ?? t.city ?? "To be announced" },
     { icon: ListOrdered, label: "Matches", value: fixtures.length ? `${t.played} of ${fixtures.length} played` : "Schedule coming" },
   ];
@@ -122,6 +130,13 @@ async function Body({ params }: { params: PageProps<"/fixtures/[slug]">["params"
         title={t.shortName ?? t.name}
         description={t.shortName && t.shortName !== t.name ? t.name : (t.format ?? undefined)}
         crumbs={[{ label: "Fixtures & Results", href: "/fixtures" }, { label: t.shortName ?? t.name }]}
+        aside={
+          showCountdown ? (
+            <div className="w-full rounded-3xl bg-white/10 p-5 ring-1 ring-white/15 backdrop-blur sm:w-80">
+              <Countdown startsAt={when.startsAt} endsAt={when.endsAt} label={when.label} title="First ball in" size="sm" />
+            </div>
+          ) : undefined
+        }
       />
 
       <section className="border-b border-line bg-white">
@@ -139,6 +154,8 @@ async function Body({ params }: { params: PageProps<"/fixtures/[slug]">["params"
           ))}
         </div>
       </section>
+
+      {details ? <ChampionshipGuide d={details} /> : null}
 
       <section className="bg-surface py-14 lg:py-20">
         <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6">
@@ -170,7 +187,9 @@ async function Body({ params }: { params: PageProps<"/fixtures/[slug]">["params"
             <div className="grid place-items-center rounded-3xl bg-white px-6 py-14 text-center ring-1 ring-line">
               <Trophy className="size-10 text-gold-deep" aria-hidden="true" />
               <p className="mt-4 font-heading text-2xl font-bold text-navy">Schedule coming soon</p>
-              <p className="mt-2 max-w-md text-slate-500">Matches appear here as soon as SSCFI publishes the draw.</p>
+              <p className="mt-2 max-w-md text-slate-500">
+                {details ? "The Technical Committee draws the fixtures at the venue before the first match. They appear here as soon as they're entered." : "Matches appear here as soon as SSCFI publishes the draw."}
+              </p>
             </div>
           )}
 

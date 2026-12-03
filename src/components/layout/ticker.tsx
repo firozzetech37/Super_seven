@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getUpcomingFixtures } from "@/lib/queries/fixtures";
+import { dateRange } from "@/components/fixtures/tournament-card";
+import { getNextTournament, getUpcomingFixtures } from "@/lib/queries/fixtures";
 import { Marquee } from "./marquee";
 
-/** Upcoming-match strip right under the header (borrowed from BCCI). */
+/** Upcoming-match strip right under the header (borrowed from BCCI). Before the draw it shows the next championship. */
 export async function Ticker() {
-  const upcomingFixtures = await getUpcomingFixtures();
+  const [upcomingFixtures, next] = await Promise.all([getUpcomingFixtures(), getNextTournament()]);
   return (
     <div className="border-b border-white/10 bg-navy text-white">
       <div className="mx-auto flex h-10 max-w-7xl items-center gap-3 px-4 text-sm sm:gap-4 sm:px-6">
@@ -14,7 +15,7 @@ export async function Ticker() {
             <span className="absolute inline-flex size-full rounded-full bg-gold/70 motion-safe:animate-ping" />
             <span className="relative inline-flex size-2 rounded-full bg-gold" />
           </span>
-          Next matches
+          {!upcomingFixtures.length && next ? "Coming up" : "Next matches"}
         </span>
         <span aria-hidden="true" className="h-5 w-px shrink-0 bg-white/15" />
         {upcomingFixtures.length ? (
@@ -36,6 +37,14 @@ export async function Ticker() {
               </span>
             ))}
           </Marquee>
+        ) : next ? (
+          <p className="min-w-0 truncate text-[15px] text-white/75">
+            <Link href={`/fixtures/${next.slug}`} className="font-bold text-white transition-colors hover:text-gold">
+              {next.shortName ?? next.name}
+            </Link>
+            {next.city ? <span> · {next.city}</span> : null}
+            <span> · {dateRange(next)}</span>
+          </p>
         ) : (
           <p className="min-w-0 truncate text-[15px] text-white/80">
             <span className="font-bold text-white">Fixtures to be announced.</span>{" "}

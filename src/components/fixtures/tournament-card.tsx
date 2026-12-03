@@ -10,6 +10,19 @@ export function tournamentDates(t: Pick<TournamentSummary, "startDate" | "endDat
   return t.endDate && t.endDate !== t.startDate ? `${fmt(t.startDate)} – ${fmt(t.endDate)}` : fmt(t.startDate);
 }
 
+/** "24–27 Jan 2027" (or "24–27 January 2027" with `long`); falls back to the full range across months or years. */
+export function dateRange(t: Pick<TournamentSummary, "startDate" | "endDate">, month: "short" | "long" = "short") {
+  if (!t.startDate) return "Dates to be announced";
+  const part = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-IN", { ...o, timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const end = t.endDate ?? t.startDate;
+  const [sy, sm] = t.startDate.split("-");
+  const [ey, em] = end.split("-");
+  if (end === t.startDate) return part(t.startDate, { day: "numeric", month, year: "numeric" });
+  if (sy === ey && sm === em) return `${part(t.startDate, { day: "numeric" })}–${part(end, { day: "numeric", month, year: "numeric" })}`;
+  if (sy === ey) return `${part(t.startDate, { day: "numeric", month })} – ${part(end, { day: "numeric", month, year: "numeric" })}`;
+  return `${part(t.startDate, { day: "numeric", month, year: "numeric" })} – ${part(end, { day: "numeric", month, year: "numeric" })}`;
+}
+
 /** Tournament tile for the Fixtures page: stadium band with season and city, then dates and progress. */
 export function TournamentCard({ t }: { t: TournamentSummary }) {
   const progress = t.matches ? Math.round((t.played / t.matches) * 100) : 0;

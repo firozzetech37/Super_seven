@@ -506,3 +506,81 @@ html:not(.js) .splash {
     }
   }
 }
+
+/* Championship spotlight (home banner): flickering floodlights, rising sparks, drifting backdrop
+   lettering, a ball flying across in an arc, a heartbeat ring on the seconds and a repeating button sheen. */
+@theme inline {
+  --animate-flicker: flicker 6s linear infinite;
+  --animate-rise: rise 11s linear infinite;
+  --animate-drift: drift 24s ease-in-out infinite alternate;
+  --animate-ball-x: ball-x 9s linear infinite;
+  --animate-ball-y: ball-y 9s infinite;
+  --animate-ball-fade: ball-fade 9s linear infinite;
+  --animate-flash: flash 1s ease-out;
+  @keyframes flicker {
+    0%, 88%, 92%, 96%, 100% { opacity: 1; }
+    90% { opacity: 0.55; }
+    94% { opacity: 0.75; }
+  }
+  @keyframes rise {
+    0% { translate: 0 0; opacity: 0; }
+    12% { opacity: 0.9; }
+    80% { opacity: 0.5; }
+    100% { translate: 14px -460px; opacity: 0; }
+  }
+  @keyframes drift {
+    from { translate: -3% 0; }
+    to { translate: 3% 0; }
+  }
+  @keyframes ball-x {
+    0% { translate: 0 0; }
+    38%, 100% { translate: 100% 0; }
+  }
+  @keyframes ball-y {
+    0% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+    19% { translate: 0 -52%; animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4); }
+    38%, 100% { translate: 0 0; }
+  }
+  @keyframes ball-fade {
+    0% { opacity: 0; }
+    3%, 33% { opacity: 1; }
+    37%, 100% { opacity: 0; }
+  }
+  @keyframes flash {
+    from { opacity: 0.9; scale: 1; }
+    to { opacity: 0; scale: 1.12; }
+  }
+}
+
+@layer utilities {
+  /* Banner title: each word rises out of its own mask once the banner scrolls into view (inside a Reveal). */
+  html.js .word-rise:not([data-inview]) .word > span {
+    translate: 0 110%;
+    animation: word-safety 0.6s ease 2.5s forwards;
+  }
+  html.js .word-rise[data-inview] .word > span {
+    animation: word-rise 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    animation-delay: calc(200ms + var(--w, 0) * 90ms);
+  }
+  @keyframes word-rise {
+    from { translate: 0 110%; }
+  }
+  @keyframes word-safety {
+    to { translate: 0 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :where(a, button).rounded-full.bg-gold.cta-shine::before {
+      animation: cta-shine 3.6s ease-in-out 1.2s infinite;
+    }
+  }
+  @keyframes cta-shine {
+    0% { translate: -130% 0; }
+    30%, 100% { translate: 130% 0; }
+  }
+  @media (prefers-reduced-motion: reduce), print {
+    html.js .word-rise .word > span {
+      translate: none;
+      animation: none;
+    }
+  }
+}

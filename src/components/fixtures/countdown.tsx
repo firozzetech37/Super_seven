@@ -99,11 +99,15 @@ export function Countdown({
           <li
             key={u.label}
             className={cn(
-              "relative overflow-hidden rounded-2xl bg-white/[0.07] text-center ring-1 ring-white/15 backdrop-blur",
+              "relative overflow-hidden rounded-2xl bg-[linear-gradient(180deg,rgba(255,255,255,0.11),rgba(255,255,255,0.03))] text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_24px_rgba(4,15,42,0.3)] ring-1 ring-white/15 backdrop-blur",
               big ? "px-1 py-3 sm:py-4" : "px-1 py-2.5",
             )}
           >
-            <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px bg-white/[0.06]" />
+            <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px bg-black/20" />
+            {/* Heartbeat: a gold ring flashes on the seconds box every tick */}
+            {u.label === "Secs" && u.value !== null ? (
+              <span key={u.value} aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 ring-2 ring-gold/70 motion-safe:animate-flash" />
+            ) : null}
             <span className={cn("block overflow-hidden font-heading font-bold leading-none tabular-nums text-gold", big ? "text-3xl sm:text-4xl" : "text-2xl")}>
               <span key={u.value ?? "x"} className="inline-block motion-safe:animate-tick">
                 {u.value === null ? "--" : u.label === "Days" ? u.value : pad(u.value)}

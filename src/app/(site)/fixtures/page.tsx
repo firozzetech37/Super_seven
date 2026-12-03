@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fragment } from "react";
 import { ArrowRight, ArrowUpRight, CalendarClock, CalendarDays, ChevronRight, FileText, MapPin, Trophy } from "lucide-react";
+import { ChampionshipBanner } from "@/components/fixtures/championship-banner";
+import { KeyDates } from "@/components/fixtures/championship-guide";
 import { JumpLinks } from "@/components/fixtures/jump-links";
 import { MatchCard } from "@/components/fixtures/match-card";
 import { ResultCard } from "@/components/fixtures/result-card";
@@ -11,8 +13,9 @@ import { SectionHeading } from "@/components/layout/section-heading";
 import { StandingsEmpty, StandingsTable } from "@/components/fixtures/standings-table";
 import { GroundWatermark } from "@/components/layout/ground-watermark";
 import { CountUp } from "@/components/motion/count-up";
+import { championshipFor } from "@/lib/data/championships";
 import { leagueSummary2014, results2014, tournament2014 } from "@/lib/data/fixtures";
-import { getLeagueStandings, getRecentResults, getTournaments, getUpcomingFixtures } from "@/lib/queries/fixtures";
+import { getLeagueStandings, getNextTournament, getRecentResults, getTournaments, getUpcomingFixtures } from "@/lib/queries/fixtures";
 import { Reveal } from "@/components/motion/reveal";
 
 export const metadata: Metadata = {
@@ -54,7 +57,15 @@ function StageHeading({ title, note }: { title: string; note?: string }) {
 }
 
 export default async function FixturesPage() {
-  const [upcomingFixtures, standings, recent, tournaments] = await Promise.all([getUpcomingFixtures(), getLeagueStandings(), getRecentResults(), getTournaments()]);
+  const [upcomingFixtures, standings, recent, tournaments, next] = await Promise.all([
+    getUpcomingFixtures(),
+    getLeagueStandings(),
+    getRecentResults(),
+    getTournaments(),
+    getNextTournament(),
+  ]);
+  // No matches scheduled yet but a championship is coming: show it instead of "Fixtures to be announced".
+  const nextUp = !upcomingFixtures.length && next ? { t: next, d: championshipFor(next.slug) } : null;
   const jump = [
     { label: "Upcoming", href: "#upcoming" },
     { label: "Results", href: "#results" },
@@ -94,10 +105,14 @@ export default async function FixturesPage() {
             eyebrow="Upcoming"
             title={
               <>
-                Next <span className="text-royal">matches</span>
+                Next <span className="text-royal">{nextUp ? "championship" : "matches"}</span>
               </>
             }
-            description="The same fixtures as the ticker at the top of every page, straight from the fixtures database. Dates and venues appear as SSCFI confirms each event."
+            description={
+              nextUp
+                ? "The next national championship. Matches appear here and in the ticker as soon as the draw is made and entered."
+                : "The same fixtures as the ticker at the top of every page, straight from the fixtures database. Dates and venues appear as SSCFI confirms each event."
+            }
             action={
               <Link
                 href="/register/team"
@@ -114,6 +129,19 @@ export default async function FixturesPage() {
                 <MatchCard key={f.id} fixture={f} index={i} />
               ))}
             </Reveal>
+          ) : nextUp ? (
+            <div className="mt-10">
+              <ChampionshipBanner t={nextUp.t} d={nextUp.d} eyebrow="Coming up" />
+              {nextUp.d ? (
+                <div className="mt-14">
+                  <p className="mb-8 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.24em] text-royal">
+                    <span aria-hidden="true" className="h-px w-8 bg-gold-deep" />
+                    Key dates
+                  </p>
+                  <KeyDates items={nextUp.d.keyDates} layout="row" />
+                </div>
+              ) : null}
+            </div>
           ) : (
             <Reveal from="scale" className="mt-10">
               <div className="relative isolate overflow-hidden rounded-3xl bg-stadium px-6 py-10 text-white shadow-[0_30px_70px_rgba(15,46,99,0.25)] sm:px-10 sm:py-12">

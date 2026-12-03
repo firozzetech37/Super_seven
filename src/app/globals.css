@@ -472,3 +472,37 @@ html:not(.js) .splash {
     scale: 1 1;
   }
 }
+
+/* Championship banner: gold shine across the title, pulsing floodlight beams, and the countdown digit tick. */
+@theme inline {
+  --animate-shine: shine 6s linear infinite;
+  --animate-beam: beam 7s ease-in-out infinite;
+  --animate-tick: tick 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  @keyframes shine {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes beam {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 0.95;
+    }
+  }
+  @keyframes tick {
+    from {
+      translate: 0 -45%;
+      opacity: 0;
+    }
+    to {
+      translate: 0 0;
+      opacity: 1;
+    }
+  }
+}

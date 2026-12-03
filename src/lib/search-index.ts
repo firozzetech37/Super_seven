@@ -31,6 +31,14 @@ const facts: SearchEntry[] = [
     keywords: ["amroha", "ncl", "national cricket league", "super 7", "final", "2014", "results", "mumbai", "uttar pradesh", "jitendra", "winner"],
   },
   {
+    id: "fact-puri-2027",
+    title: "21st Senior National Super 7 Cricket Championship (Men)",
+    description: "24–27 January 2027 at Jagannath Cricket Stadium, Puri, Odisha. Teams report on 23 January by 1 pm; Circular No. 03 has the details.",
+    href: "/fixtures/senior-national-puri-2026-27",
+    section: "Fixtures & Results",
+    keywords: ["senior national", "championship", "puri", "odisha", "jagannath", "2027", "2026-27", "men", "circular", "next tournament", "upcoming"],
+  },
+  {
     id: "fact-player-id",
     title: "Player IDs",
     description: "Every approved player gets an ID like 00001-WB: a five-digit number and the state code. The public directory shows only name, ID, state and category.",

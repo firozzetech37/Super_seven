@@ -30,6 +30,11 @@ export type ChampionshipDetails = {
   forTeams: TeamNote[];
   /** Names and roles only; phone numbers stay in the circular. */
   contacts: { name: string; role: string }[];
+  /**
+   * Pop-up when someone opens the website: shown once a day per visitor, between `from` and `until`
+   * (India dates, both included), closing itself after `seconds`. Leave out for no pop-up.
+   */
+  popup?: { from: string; until: string; seconds: number };
 };
 
 export const championships: Record<string, ChampionshipDetails> = {
@@ -40,8 +45,8 @@ export const championships: Record<string, ChampionshipDetails> = {
     startsAt: "2027-01-24T00:00:00+05:30",
     endsAt: "2027-01-27T23:59:59+05:30",
     poster: {
-      src: "/tournaments/senior-national-puri-2026-27/official-poster.jpg",
-      width: 1032,
+      src: "/tournaments/senior-national-puri-2026-27/poster-puri-2027.jpg",
+      width: 1170,
       height: 1280,
       alt: "Poster: 21st Senior National Super 7 Cricket Championship, Men 2026-27, 24 to 27 January 2027 at Jagannath Cricket Stadium, Puri, Odisha",
     },
@@ -108,6 +113,7 @@ export const championships: Record<string, ChampionshipDetails> = {
         text: "Certificates and challenge trophies with medals for the winner, runner-up and second runner-up, presented at the closing ceremony.",
       },
     ],
+    popup: { from: "2026-12-10", until: "2026-12-19", seconds: 8 },
     contacts: [
       { name: "Umakant Nayak", role: "Organising President" },
       { name: "Pradipta Sahoo", role: "Organising Secretary" },

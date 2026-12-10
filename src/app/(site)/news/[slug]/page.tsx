@@ -5,9 +5,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Archive, ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Hourglass } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
+import { ChampionshipButtons, ChampionshipGlance } from "@/components/news/championship-glance";
 import { Reveal } from "@/components/motion/reveal";
+import { championshipFor } from "@/lib/data/championships";
 import { formatNewsDate, newsTypeLabel } from "@/lib/data/news";
 import { getNews, getNewsPost } from "@/lib/queries/content";
+import { getTournament } from "@/lib/queries/fixtures";
 
 export async function generateStaticParams() {
   const news = await getNews();
@@ -21,24 +24,49 @@ export async function generateMetadata({ params }: PageProps<"/news/[slug]">): P
   return { title: post.title, description: post.summary, openGraph: post.cover ? { images: [post.cover] } : undefined };
 }
 
-/** Paragraphs split on blank lines; single line breaks inside a paragraph are kept. */
+const bullet = /^[•*-]\s+/;
+
+/**
+ * Story text: blocks split on blank lines. A block of lines starting with "•" (or "-") is a bullet
+ * list; one plain line above such a list is its heading. Anything else is a paragraph, keeping single
+ * line breaks.
+ */
 function Paragraphs({ text }: { text: string }) {
-  const paragraphs = text
+  const blocks = text
     .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter(Boolean);
+    .map((b) => b.split("\n").map((l) => l.trim()).filter(Boolean))
+    .filter((lines) => lines.length);
   return (
-    <div className="space-y-5 text-[17px] leading-[1.75] text-slate-700">
-      {paragraphs.map((p, i) => (
-        <p key={i}>
-          {p.split("\n").map((line, j) => (
-            <span key={j}>
-              {j ? <br /> : null}
-              {line}
-            </span>
-          ))}
-        </p>
-      ))}
+    <div className="space-y-6 text-[17px] leading-[1.75] text-slate-700">
+      {blocks.map((lines, i) => {
+        const heading = bullet.test(lines[0]) ? null : lines[0];
+        const items = heading ? lines.slice(1) : lines;
+        if (items.length && items.every((l) => bullet.test(l))) {
+          return (
+            <div key={i}>
+              {heading ? <h2 className="font-heading text-xl font-bold text-navy">{heading}</h2> : null}
+              <ul className={heading ? "mt-3 space-y-2.5" : "space-y-2.5"}>
+                {items.map((l, j) => (
+                  <li key={j} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-gold-deep" />
+                    <span>{l.replace(bullet, "")}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        }
+        return (
+          <p key={i}>
+            {lines.map((line, j) => (
+              <span key={j}>
+                {j ? <br /> : null}
+                {line}
+              </span>
+            ))}
+          </p>
+        );
+      })}
     </div>
   );
 }
@@ -49,6 +77,11 @@ async function Story({ params }: { params: PageProps<"/news/[slug]">["params"] }
   if (!post) notFound();
   const link = post.link && post.link !== `/news/${slug}` ? post.link : undefined;
   const external = link ? /^https?:\/\//i.test(link) : false;
+  // A story that links to a championship page gets its poster, facts and circular instead of a plain cover.
+  const champSlug = link?.match(/^\/fixtures\/([a-z0-9-]+)$/)?.[1];
+  const champ = champSlug ? championshipFor(champSlug) : undefined;
+  const tournament = champSlug && champ ? (await getTournament(champSlug))?.tournament : undefined;
+  const glance = champ && tournament ? { t: tournament, d: champ } : null;
 
   return (
     <>
@@ -81,17 +114,25 @@ async function Story({ params }: { params: PageProps<"/news/[slug]">["params"] }
             ) : null}
           </Reveal>
 
-          {post.cover ? (
+          {glance ? (
+            <ChampionshipGlance t={glance.t} d={glance.d} />
+          ) : post.cover ? (
             <Reveal from="scale" className="mt-6">
               <figure className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] bg-navy shadow-[0_30px_70px_rgba(15,46,99,0.18)] ring-1 ring-line">
-                <Image src={post.cover} alt={post.coverAlt ?? ""} fill priority sizes="(min-width: 768px) 720px, 92vw" className="object-cover" />
+                {/* A blurred copy fills the frame so a tall or square picture is shown whole, not cropped */}
+                <Image src={post.cover} alt="" aria-hidden="true" fill sizes="(min-width: 768px) 720px, 92vw" className="scale-110 object-cover opacity-60 blur-2xl" />
+                <Image src={post.cover} alt={post.coverAlt ?? ""} fill priority sizes="(min-width: 768px) 720px, 92vw" className="object-contain" />
               </figure>
             </Reveal>
           ) : null}
 
           <Reveal className="mt-8 rounded-3xl bg-white p-6 shadow-[0_12px_30px_rgba(15,46,99,0.06)] ring-1 ring-line sm:p-10">
             <Paragraphs text={post.body ?? post.summary} />
-            {link ? (
+            {glance ? (
+              <div className="mt-8 border-t border-line pt-6">
+                <ChampionshipButtons t={glance.t} d={glance.d} />
+              </div>
+            ) : link ? (
               <div className="mt-8 border-t border-line pt-6">
                 {external ? (
                   <a

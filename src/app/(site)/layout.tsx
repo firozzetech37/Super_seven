@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { AdminBar } from "@/components/layout/admin-bar";
 import { BackToTop } from "@/components/layout/back-to-top";
+import { ChampionshipPopupGate } from "@/components/layout/championship-popup-gate";
 import { Footer } from "@/components/layout/footer";
 import { MobileCta } from "@/components/layout/mobile-cta";
 import { Header } from "@/components/layout/header";
@@ -26,6 +27,9 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Footer />
       <MobileCta />
       <BackToTop />
+      <Suspense fallback={null}>
+        <ChampionshipPopupGate />
+      </Suspense>
     </>
   );
 }

@@ -157,12 +157,14 @@ function FeaturedCard({ item }: { item: NewsItem }) {
       {item.cover ? (
         <div className="p-3 sm:p-4">
           <div className="relative aspect-[16/10] overflow-hidden rounded-[1.4rem] bg-navy-deep ring-1 ring-white/10 md:aspect-auto md:h-full md:min-h-[300px]">
+            {/* A blurred copy fills the frame so a tall poster is shown whole, not cropped */}
+            <Image src={item.cover} alt="" aria-hidden="true" fill sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 92vw" className="scale-110 object-cover opacity-60 blur-2xl" />
             <Image
               src={item.cover}
               alt={item.coverAlt ?? ""}
               fill
               sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 92vw"
-              className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+              className="object-contain transition-transform duration-[1.2s] ease-out group-hover:scale-105"
             />
             <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_top,rgba(5,16,45,0.55),transparent_45%)]" />
             <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-gold px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-navy shadow-[0_6px_16px_rgba(4,15,42,0.4)]">

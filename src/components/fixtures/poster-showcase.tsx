@@ -82,7 +82,7 @@ export function PosterShowcase({
         </a>
       </Tilt>
 
-      {badge ? <SpinBadge text={badge} id={id} className="absolute -left-12 -top-12 size-20 sm:-left-16 sm:-top-14 sm:size-24 lg:-left-20 lg:-top-16 lg:size-32" /> : null}
+      {badge ? <SpinBadge text={badge} id={id} className="absolute -left-12 -top-14 size-20 sm:-left-20 sm:-top-16 sm:size-24 lg:-left-24 lg:-top-20 lg:size-32" /> : null}
 
       {ticket ? (
         <span aria-hidden="true" className="absolute -right-3 bottom-[18%] motion-safe:animate-float-slow sm:-right-8">

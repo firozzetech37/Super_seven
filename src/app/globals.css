@@ -584,3 +584,20 @@ html:not(.js) .splash {
     }
   }
 }
+
+/* Championship pop-up: the page behind holds its animations while it is open (less to draw). */
+html.popup-open main *,
+html.popup-open main *::before,
+html.popup-open main *::after {
+  animation-play-state: paused !important;
+}
+
+/* Championship pop-up: the gold bar that runs down its seconds (duration set inline). */
+@keyframes popup-timer {
+  from {
+    scale: 1 1;
+  }
+  to {
+    scale: 0 1;
+  }
+}
